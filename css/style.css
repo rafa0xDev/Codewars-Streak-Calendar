@@ -1,0 +1,27 @@
+* {
+    box-sizing:border-box;
+    margin: 0;
+    padding:0;
+}
+
+:root {
+    --paper:#EDF0EE; 
+    --ink:#17233F; 
+    --muted:#566176; 
+    --line:#C5CEC9;
+    --c0:#DCE3DF; 
+    --c1:#B7D8C2; 
+    --c2:#74B38C; 
+    --c3:#2F8A5C; 
+    --c4:#12583A; 
+    --seal:#C23B2E;
+    --c:15px; 
+    --g:4px; 
+    color-scheme:light; 
+}
+
+body {
+    color: var(--paper);
+    display: flex;
+    
+}

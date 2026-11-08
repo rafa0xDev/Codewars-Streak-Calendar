@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Codewars Streak</title>
+</head>
+<body>
+
+    <!-- Bagian Atas / Hero Header -->
+    <header class="dashboard-header">
+        <h1><span class="streak-day" id="streak-day">4</span> hari berturut-turut</h1>
+
+        <!-- Cards Ringkasan Statistik -->
+        <div class="time-container">
+            <article class="ath-streak-container">
+                <h2 class="streak-title">Streak terpanjang</h2>
+                <p><span class="ath-streak-value" id="ath-streak-value">10</span> hari</p>
+            </article>
+
+            <article class="day-active-container">
+                <h2 class="day-active-title">Hari aktif</h2>
+                <p><span class="day-active-value" id="day-active-value">217</span> Hari</p>
+            </article>
+
+            <article class="completed-kata-container">
+                <h2 class="completed-kata-title">Kata selesai</h2>
+                <p><span class="completed-kata-value" id="completed-kata-value">412</span></p>
+            </article>
+        </div>
+
+        <!-- Form Pencarian Username -->
+        <form id="user-form">
+            <label for="username">Username Codewars</label>
+            <input type="text" id="username" name="username">
+            <button type="submit">Muat data</button>
+        </form>
+
+        <p class="user-status-text">
+            Data untuk <strong class="usr-name">“rafa0xDev”</strong>. Halaman ini belum terhubung ke Codewars.
+        </p>
+    </header>
+
+    <!-- Konten Utama Dashboard -->
+    <main>
+        <!-- Grafik / Heatmap Streak -->
+        <section class="streak-section" aria-label="Grafik Kontribusi Streak">
+            <div class="streak-scroll-container">
+                <div class="streak-scroll">
+                    <!-- label bulan, label hari, dan grid ada di sini -->
+                </div>
+
+                <div class="legend-container">
+                    <div class="streak-summary">
+                        <span class="streak-detail">Sedikit</span>
+                        <span class="lvl-0"></span>
+                        <span class="lvl-1"></span>
+                        <span class="lvl-2"></span>
+                        <span class="lvl-3"></span>
+                        <span class="lvl-4"></span>
+                        <span class="streak-detail">Banyak</span>
+                    </div>
+
+                    <div class="streak-helper-text">
+                        <span class="streak-notation"></span>
+                        <p class="helper-text">Garis merah: bagian dari streak sekarang</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigasi Filter Tahun -->
+            <nav class="year-container" aria-label="Pilih Tahun">
+                <ul>
+                    <li><button type="button" class="active">2026</button></li>
+                </ul>
+            </nav>
+        </section>
+
+        <!-- Detail Kata Berdasarkan Tanggal -->
+        <section id="detail-kata" aria-labelledby="date-cell">
+            <h2 id="date-cell">Sabtu, 7 november 2026</h2>
+            <ul id="cmpltd-kata-cell">
+                <li>Who likes it? <span class="badge-lang">python</span></li>
+            </ul>
+        </section>
+    </main>
+
+</body>
+</html>
