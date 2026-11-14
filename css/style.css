@@ -20,6 +20,29 @@
     color-scheme: light; 
 }
 
+/* Lebar keseluruhan scrollbar vertikal */
+::-webkit-scrollbar {
+  width: 5px; 
+}
+
+/* Warna jalur/track latar belakang scrollbar */
+::-webkit-scrollbar-track {
+  background: var(--ink);
+  border-radius: 10px;
+}
+
+/* Bagian pegangan scrollbar yang bisa digeser (thumb) */
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 10px;
+}
+
+/* Warna thumb saat kursor diarahkan ke atasnya (hover) */
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+
 body {
     background-color: var(--ink);
     color: var(--paper);
@@ -92,20 +115,25 @@ main {
     color: var(--paper);
 }   
 
-.streak-title, .day-active-title, .completed-kata-title {
+.streak-title, 
+.day-active-title, 
+.completed-kata-title {
     color: var(--muted);
     font-size: 1rem;
 }
 
-.ath-streak-container, .day-active-container, .completed-kata-container {
+.ath-streak-container, 
+.day-active-container, 
+.completed-kata-container {
     gap: 1rem;
 }
 
-.ath-streak-container, .day-active-container, .completed-kata-container dd {
+.ath-streak-container dd, 
+.day-active-container dd, 
+.completed-kata-container dd {
     font-size: 1.5rem;
     font-weight: 600;
     color: var(--paper);
-    gap: 0.5rem;
 }
 
 #user-form {
@@ -138,7 +166,7 @@ main {
     border: 1px solid var(--line);
     border-radius: 4px;
     font-size: 1rem;
-    color: var(--ink);
+    color: var(--paper);
     background: none;
     border: 2px solid var(--line);
 }
