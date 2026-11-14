@@ -10,6 +10,9 @@
       href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Marcellus&display=swap"
       rel="stylesheet"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Marcellus&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
     <title>Codewars Streak</title>
   </head>
   <body>
@@ -91,13 +94,11 @@
 
         <!-- Navigasi Filter Tahun -->
         <nav class="year-container" aria-label="Pilih Tahun">
-          <ul>
+          <ul class="year-list" id="year-list">
             <li><button type="button" class="active">2026</button></li>
           </ul>
         </nav>
       </section>
-
-      <hr>
       
       <!-- Detail Kata Berdasarkan Tanggal -->
       <section id="detail-kata" aria-labelledby="date-cell">
