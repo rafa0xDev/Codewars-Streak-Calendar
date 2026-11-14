@@ -28,7 +28,7 @@ body {
     justify-content: center;
     align-items: center;    
     min-height: 100vh;
-    gap: 1rem;
+    gap: 0rem;
     margin: 0;
     padding: 40px 20px;
     font-family: "Archivo", system-ui, sans-serif;
@@ -73,14 +73,6 @@ main {
     align-items: center;
     justify-content: left;
     gap: 5rem;
-}
-
-/* Mengatasi masalah <hr> yang kempis jadi titik */
-hr {
-    width: 100%;
-    border: none;
-    border-top: 1px solid var(--line);
-    opacity: 0.3;
 }
 
 .year-container ul li {
@@ -148,6 +140,7 @@ hr {
     font-size: 1rem;
     color: var(--ink);
     background: none;
+    border: 2px solid var(--line);
 }
 
 #username:focus {
@@ -160,18 +153,149 @@ hr {
     width: 40%;
     height: 2.5rem;
     padding: 0.5rem;
-    background-color: var(--c3);
-    color: var(--paper);
-    border: none;
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink);
     border-radius: 4px;
     font-size: 1rem;
     cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.input-username button:hover {
+    background-color: var(--c3);
+    color: var(--paper);
 }
 
 .user-status-text {
-    font-size: 1rem;
+    font-size: 0.9rem;
     color: var(--muted);
     font-weight: 600;
-    border-left: 4px solid var(--muted);
-    padding: 0.5rem 1rem;
+    border-left: 2px solid var(--muted);
+    padding: 0.2rem 1rem;
+}
+
+.legend-container {
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    gap: 1rem;
+}
+
+.streak-summary{
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    flex-direction: row;
+    gap: 0.2rem;
+}
+
+.lvl-0 {
+    background-color: var(--c0);
+    width: var(--c);
+    height: var(--c);
+    border-radius: 2px;
+}
+
+.lvl-1 {
+    background-color: var(--c1);
+    width: var(--c);
+    height: var(--c);
+    border-radius: 2px;
+}
+
+.lvl-2 {
+    background-color: var(--c2);
+    width: var(--c);
+    height: var(--c);
+    border-radius: 2px;
+}
+
+.lvl-3 {
+    background-color: var(--c3);
+    width: var(--c);
+    height: var(--c);
+    border-radius: 2px;
+}
+
+.lvl-4 {
+    background-color: var(--c4);
+    width: var(--c);
+    height: var(--c);
+    border-radius: 2px;
+}
+
+.streak-helper-text {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    flex-direction: row;
+    gap: 0.2rem;
+}
+
+.streak-notation {
+    background-color: var(--c3);
+    width: var(--c);
+    height: var(--c);
+    border-radius: 2px;
+    border-bottom: 3px solid var(--seal);
+}
+
+#detail-kata {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: left;
+    gap: 1.2rem;
+    border-top: 3px solid var(--line);
+    padding: 1rem 0;
+    width: 70%;
+}
+
+#date-cell {
+    font-size: 1.2rem;
+    color: var(--paper);
+    font-weight: 600;
+}
+
+.cmpltd-kata-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: left;
+    gap: 0.3rem;
+    width: 100%;
+    list-style: none;
+    font-size: 0.
+}
+
+.cmpltd-kata-cell li {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: left;
+    gap: 0.5rem;
+    width: 100%;
+    list-style: none;
+    border-bottom: 1px solid var(--muted);
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: "Roboto Mono", monospace;
+    letter-spacing: 0.5px;
+}
+
+.badge-lang {
+    color: var(--muted);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: "Archivo", system-ui, sans-serif;
 }
