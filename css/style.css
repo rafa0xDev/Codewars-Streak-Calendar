@@ -51,7 +51,7 @@ body {
     justify-content: center;
     align-items: center;    
     min-height: 100vh;
-    gap: 0rem;
+    gap: 2rem;
     margin: 0;
     padding: 40px 20px;
     font-family: "Archivo", system-ui, sans-serif;
@@ -300,7 +300,6 @@ main {
     gap: 0.3rem;
     width: 100%;
     list-style: none;
-    font-size: 0.
 }
 
 .cmpltd-kata-cell li {
