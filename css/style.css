@@ -210,6 +210,33 @@ main {
     gap: 1rem;
 }
 
+.streak-section {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: left;
+    gap: 2rem;
+}
+
+.year-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: left;
+    gap: 0.5rem;
+}
+
+.year-list li button {
+    background: #2370c9;
+    padding: 0.3rem 1.4rem;
+    border: none;
+    color: var(--paper);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
 .streak-summary{
     color: var(--muted);
     font-size: 0.8rem;
