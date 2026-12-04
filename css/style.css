@@ -9,11 +9,11 @@
     --ink: #0d1527; 
     --muted: #85919e; 
     --line: #C5CEC9;
-    --c0: #DCE3DF; 
-    --c1: #B7D8C2; 
-    --c2: #74B38C; 
-    --c3: #2F8A5C; 
-    --c4: #12583A; 
+    --c0: #161b22;
+    --c1: #0e4429;
+    --c2: #006d32;
+    --c3: #26a641;
+    --c4: #39d353;
     --seal: #C23B2E;
     --c: 15px; 
     --g: 4px; 
@@ -87,15 +87,16 @@ main {
 
 .streak-scroll-container {
     display: flex;
-    align-items: center;
+    align-items: left;
     justify-content: center;
+    flex-direction: column;
 }
 
 .legend-container {
     display: flex;
     align-items: center;
     justify-content: left;
-    gap: 5rem;
+    gap: 2rem;
 }
 
 .year-container ul li {
@@ -203,19 +204,12 @@ main {
     padding: 0.2rem 1rem;
 }
 
-.legend-container {
-    display: flex;
-    align-items: center;
-    justify-content: left;
-    gap: 1rem;
-}
-
 .streak-section {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
     justify-content: left;
-    gap: 2rem;
+    gap: 0.5rem;
 }
 
 .year-list {
@@ -227,14 +221,21 @@ main {
 }
 
 .year-list li button {
-    background: #2370c9;
-    padding: 0.3rem 1.4rem;
+    background: #2371cb;
+    padding: 0.3rem 0.9rem;
+    width: 100px;
     border: none;
     color: var(--paper);
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
     border-radius: 4px;
+    text-align: left;
+    transition: background 0.3s;
+}
+
+.year-list li button:hover {
+    background: #1a5ea0;
 }
 
 .streak-summary{
@@ -352,4 +353,52 @@ main {
     font-size: 0.7rem;
     font-weight: 600;
     font-family: "Archivo", system-ui, sans-serif;
+}
+
+.streak-grid {
+    display: grid;
+    grid-template-columns: 30px max-content;
+    grid-template-rows: 20px max-content;
+    column-gap: 8px;
+    row-gap: 4px;
+}
+
+.month-labels {
+    grid-column: 2;
+    grid-row: 1;
+
+    display: grid;
+    grid-template-columns: repeat(53, var(--c));
+    gap: var(--g);
+    font-size: 0.85rem;
+    color: var(--paper);
+}
+
+.weekday-labels {
+    grid-column: 1;
+    grid-row: 2;
+
+    display: grid;
+    grid-template-rows: repeat(7, var(--c));
+    gap: var(--g);
+
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.contribution-cells {
+    grid-column: 2;
+    grid-row: 2;
+
+    display: grid;
+    grid-template-columns: repeat(53, var(--c));
+    grid-template-rows: repeat(7, var(--c));
+    grid-auto-flow: column;
+    gap: var(--g);
+}
+
+.contribution-cells span {
+    width: var(--c);
+    height: var(--c);
+    border-radius: 2px;
 }
