@@ -6,10 +6,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Marcellus&display=swap"
-      rel="stylesheet"
-    />
+    
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Marcellus&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
     <title>Codewars Streak</title>
   </head>
@@ -32,7 +29,7 @@
         <div class="day-active-container">
           <dt class="day-active-title">Hari aktif</dt>
           <dd>
-            <span class="day-active-value" id="day-active-value">217</span> Hari
+            <span class="day-active-value" id="day-active-value">217</span> hari
           </dd>
         </div>
 
@@ -50,7 +47,7 @@
       <form id="user-form">
         <label for="username">Username Codewars</label>
         <div class="input-username">
-          <input type="text" id="username" name="username" placeholder="Rafa0xDev"/>
+          <input type="text" id="username" name="username" placeholder="rafa0xDev"/>
           <button type="submit">Muat data</button>
         </div>
       </form>
@@ -66,8 +63,22 @@
       <!-- Grafik / Heatmap Streak -->
       <section class="streak-section" aria-label="Grafik Kontribusi Streak">
         <div class="streak-scroll-container">
-          <div class="streak-scroll">
-            <!-- label bulan, label hari, dan grid ada di sini -->
+          <div class="streak-grid" id="streak-grid">
+            <div class="streak-grid" id="streak-grid">
+              <div class="month-labels" id="month-labels"></div>
+
+              <div class="weekday-labels">
+                <span></span>
+                <span>Mon</span>
+                <span></span>
+                <span>Wed</span>
+                <span></span>
+                <span>Fri</span>
+                <span></span>
+              </div>
+
+              <div class="contribution-cells" id="contribution-cells"></div>
+            </div>
           </div>
 
           <div class="legend-container">
