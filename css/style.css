@@ -15,8 +15,8 @@
     --c3: #26a641;
     --c4: #39d353;
     --seal: #C23B2E;
-    --c: 15px; 
-    --g: 4px; 
+    --c: 10px; 
+    --g: 3px; 
     color-scheme: light; 
 }
 
@@ -208,8 +208,9 @@ main {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    justify-content: left;
-    gap: 0.5rem;
+    justify-content: space-between;
+    width: 100%; /* Tambahkan ini agar lebarnya mengikuti max-width: 800px */
+    gap: 1rem;
 }
 
 .year-list {
@@ -375,15 +376,14 @@ main {
 }
 
 .weekday-labels {
-    grid-column: 1;
-    grid-row: 2;
-
     display: grid;
     grid-template-rows: repeat(7, var(--c));
+    grid-column: 1;
+    grid-row: 1 / span 2;
     gap: var(--g);
-
-    font-size: 0.8rem;
-    color: var(--muted);
+    padding-top: 3px;
+    font-size: 0.85rem;
+    color: var(--paper);
 }
 
 .contribution-cells {
