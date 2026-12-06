@@ -48,3 +48,31 @@ function setCachedData(username, data) {
         console.error("Error stringifying cache data:", error);
     }
 }
+
+// Fungsi untuk mengambil satu halaman riwayat soal yang diselesaikan dari API Codewars
+async function fetchUserData(username, page = 0) {
+    const url = API_CONFIG.BASE_URL + encodeURIComponent(username.trim()) + "/code-challenges/completed?page=" + page;
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), API_CONFIG.TIMEOUT);
+    try {
+        const response = await fetch(url, { signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if(response.status === 404) {
+            throw new Error("User not found");
+        }else if(response.status === 429) {
+            throw new Error("Rate limit exceeded. Please try again later.");
+        }else if(!response.ok) {
+            throw new Error("An error occurred while fetching data");
+        }
+        return await response.json();
+    } catch (error) {
+        clearTimeout(timeoutId);
+        if (error.name === "AbortError") {
+            throw new Error("Request timed out. Please try again.");
+        } else {
+            throw error;
+        }
+    }
+}
