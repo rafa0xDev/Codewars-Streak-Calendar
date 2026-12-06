@@ -76,3 +76,26 @@ async function fetchUserData(username, page = 0) {
         }
     }
 }
+
+export async function fetchUserCompletedChallenges(username) {
+    if (!username || username.trim() === "") {
+        throw new Error("Username cannot be empty")
+    }
+
+    const cached = getCachedData(username);
+    if (cached) {
+        return cached;
+    }
+
+    const firstPage = await fetchUserData(username, 0);
+    const allChallenges = [...firstPage.data || []]; // Use empty array if firstPage.data is undefined
+    firstPage.totalPages = firstPage.totalPages || 1; // Default to 1 if totalPages is undefined
+
+    for (let page = 1; page < firstPage.totalPages; page++) {
+        const pageData = await fetchUserData(username, page);
+        allChallenges.push(...pageData.data || []);
+    }
+
+    setCachedData(username, allChallenges);
+    return allChallenges;
+}
