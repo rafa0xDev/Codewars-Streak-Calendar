@@ -27,7 +27,7 @@ Aplikasi ini dibangun menggunakan **Vanilla JavaScript** (tanpa *framework*) unt
 
 ## 📁 Struktur Proyek
 
-Struktur folder dibuat secara modular menerapkan prinsip *Single Responsibility* (satu file satu tugas):[cite: 3]
+Struktur folder dibuat secara modular menerapkan prinsip *Single Responsibility* (satu file satu tugas):
 
 ```text
 ├── css/
@@ -40,7 +40,7 @@ Struktur folder dibuat secara modular menerapkan prinsip *Single Responsibility*
 │   └── main.js        # Entry point yang menghubungkan alur API, data, dan UI
 ├── index.html         # Struktur dokumen utama HTML
 └── README.md          # Dokumentasi proyek
-```[cite: 3]
+```
 
 ---
 
