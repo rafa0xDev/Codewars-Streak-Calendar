@@ -38,7 +38,7 @@ Struktur folder dibuat secara modular menerapkan prinsip *Single Responsibility*
 │   ├── calendar.js    # Render grid kalender dan pewarnaan kotak
 │   ├── ui.js          # Manajemen interaksi UI (loading, error, tooltip, detail kata)
 │   └── main.js        # Entry point yang menghubungkan alur API, data, dan UI
-├── index.html         # Struktur dokumen utama HTML
+├── index.html         # Struktur dokumen utama HTML[]
 └── README.md          # Dokumentasi proyek
 ```
 
