@@ -19,7 +19,7 @@
 
       <!-- Cards Ringkasan Statistik -->
       <dl class="time-container">
-        <div class="ath-streak-container">
+        <div class="ath-streak-container" id="ath-streak-container">
           <dt class="streak-title">Streak terpanjang</dt>
           <dd>
             <span class="ath-streak-value" id="ath-streak-value">10</span> hari
@@ -48,7 +48,7 @@
         <label for="username">Username Codewars</label>
         <div class="input-username">
           <input type="text" id="username" name="username" placeholder="rafa0xDev"/>
-          <button type="submit">Muat data</button>
+          <button type="submit" id="submit-button">Muat data</button>
         </div>
       </form>
 
@@ -118,6 +118,6 @@
         </ul>
       </section>
     </main>
-    <script src="js/main.js"></script>
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>
