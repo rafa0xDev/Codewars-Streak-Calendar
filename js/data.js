@@ -10,7 +10,7 @@ function toLocalDateString(isoString) {
 // Groups an array of challenges by their completion date
 export function groupChallengesByDate(challenges) {
     const grouped = {};
-    challenges.foreach(challenge => {
+    challenges.forEach(challenge => {
         const dateKey = toLocalDateString(challenge.completedAt);
         if(!grouped[dateKey]) {
             grouped[dateKey] = [];
