@@ -19,3 +19,12 @@ export function groupChallengesByDate(challenges) {
     })
     return grouped;
 }
+
+export function calculateStreaks(groupedChallenges) {
+    const dates = Object.keys(groupedChallenges).sort((a, b) => new Date(b) - new Date(a)); // Sort dates in descending order
+    let currentStreak = 0;
+    let longestStreak = 0;
+    let previousDate = null;
+    //current streak 
+
+}
