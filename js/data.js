@@ -1,0 +1,21 @@
+// Converts an ISO date string to a local date string in the format YYYY-MM-DD
+function toLocalDateString(isoString) {
+    const date = new Date(isoString);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+// Groups an array of challenges by their completion date
+export function groupChallengesByDate(challenges) {
+    const grouped = {};
+    challenges.foreach(challenge => {
+        const dateKey = toLocalDateString(challenge.completedAt);
+        if(!grouped[dateKey]) {
+            grouped[dateKey] = [];
+        }
+        grouped[dateKey].push(challenge);
+    })
+    return grouped;
+}
