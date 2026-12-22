@@ -1,7 +1,6 @@
 //import the fetchUserCompletedChallenges function from api.js
 import { fetchUserCompletedChallenges } from "./api.js";
-import { groupChallengesByDate} from "./data.js";
-import { calculateStreaks } from "./data.js";
+import { groupChallengesByDate, calculateStreaks } from "./data.js";
 
 // Get references to DOM elements
 const userInput = document.getElementById("username");
