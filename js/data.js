@@ -26,5 +26,15 @@ export function calculateStreaks(groupedChallenges) {
     let longestStreak = 0;
     let previousDate = null;
     //current streak 
+    const cursorDate = new Date();
+    
+    if(!groupedChallenges[toLocalDateString(cursorDate)]) {
+        cursorDate.setDate(cursorDate.getDate() - 1); // Move to yesterday if no challenges today
+    }
 
+    while (groupedChallenges[toLocalDateString(cursorDate)]) {
+        currentStreak++;
+        cursorDate.setDate(cursorDate.getDate() - 1); // Move to the previous day
+    }
+    return { currentStreak, longestStreak };
 }
