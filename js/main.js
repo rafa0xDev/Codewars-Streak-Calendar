@@ -1,5 +1,7 @@
 //import the fetchUserCompletedChallenges function from api.js
 import { fetchUserCompletedChallenges } from "./api.js";
+import { groupChallengesByDate} from "./data.js";
+import { calculateStreaks } from "./data.js";
 
 // Get references to DOM elements
 const userInput = document.getElementById("username");
@@ -36,3 +38,4 @@ userform.addEventListener("submit", async (event) => {
         submitButton.disabled = false; // Re-enable the button
     }
 })
+
