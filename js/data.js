@@ -21,7 +21,7 @@ export function groupChallengesByDate(challenges) {
 }
 
 export function calculateStreaks(groupedChallenges) {
-    const dates = Object.keys(groupedChallenges).sort((a, b) => new Date(b) - new Date(a)); // Sort dates in descending order
+    const dates = Object.keys(groupedChallenges).sort(); // Sort dates in ascending order
     let currentStreak = 0;
     let longestStreak = 0;
     let previousDate = null;
@@ -36,5 +36,35 @@ export function calculateStreaks(groupedChallenges) {
         currentStreak++;
         cursorDate.setDate(cursorDate.getDate() - 1); // Move to the previous day
     }
+
+    //Longest Streak
+    let tempStreak = 0;
+
+    dates.forEach((dateStr) => {
+        const currentDate = new Date(dateStr);
+
+        if (!previousDate) {
+            tempStreak = 1;
+        } else {
+            // 1. hitung diffInDays = Math.round((currentDate - previousDate) / (1000 * 60 * 60 * 24))
+            const diffInDays = Math.round((currentDate - previousDate) / (1000 * 60 * 60 * 24));
+            // 2. kalau diffInDays === 1 -> tempStreak++
+            if (diffInDays === 1) {
+                tempStreak++;
+            } 
+            // 3. kalau nggak -> tempStreak = 1
+            else {
+                tempStreak = 1;
+            }
+        }
+
+        // 4. update longestStreak kalau tempStreak > longestStreak
+        if (tempStreak > longestStreak) {
+            longestStreak = tempStreak;
+        }
+        // 5. previousDate = currentDate
+        previousDate = currentDate;
+    });
+
     return { currentStreak, longestStreak };
 }
