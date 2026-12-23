@@ -35,6 +35,14 @@ userform.addEventListener("submit", async (event) => {
         const completedChallenges = await fetchUserCompletedChallenges(username);
         statusText.textContent = "Data berhasil dimuat untuk pengguna " + username + ".";
         console.log("Completed Challenges:", completedChallenges);
+
+        // Group challenges by date
+        const grouped = groupChallengesByDate(completedChallenges);
+        const { currentStreak, longestStreak } = calculateStreaks(grouped);
+        streakDayEl.textContent = longestStreak;
+        athStreakEl.textContent = longestStreak;
+        activeDaysEl.textContent = Object.keys(grouped).length;
+        completedKataEl.textContent = completedChallenges.length;
     } catch (error) {
         statusText.textContent = error.message;
     } finally {
