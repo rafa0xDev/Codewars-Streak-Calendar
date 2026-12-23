@@ -8,6 +8,10 @@ const submitButton = document.getElementById("submit-button");
 const statusText = document.getElementById("user-status-text");
 const streakContainer = document.getElementById("ath-streak-container");
 const userform = document.getElementById("user-form");
+const streakDayEl = document.getElementById("streak-day");
+const athStreakEl = document.getElementById("ath-streak-value");
+const activeDaysEl = document.getElementById("day-active-value");
+const completedKataEl = document.getElementById("completed-kata-value");
 
 function cleanUsername(username) {
     return username.trim().toLowerCase();
