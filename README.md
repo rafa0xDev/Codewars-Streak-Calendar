@@ -8,7 +8,7 @@ Aplikasi ini dibangun menggunakan **Vanilla JavaScript** (tanpa *framework*) unt
 
 ## 🚀 Fitur Utama (MVP)
 
-*   **Pencarian Username**: Mendukung pengambilkan data riwayat kata berdasarkan username Codewars.
+*   **Pencarian Username**: Mendukung pengambilan data riwayat kata berdasarkan username Codewars.
 *   **Heatmap Kalender 12 Bulan**: Visualisasi tingkat keaktifan harian berbasis intensitas warna hijau (semakin tua warna, semakin banyak soal yang diselesaikan).
 *   **Ringkasan Indikator**: Menampilkan total *kata* selesai, *current streak* (hari berturut-turut aktif), dan *longest streak* (streak terpanjang).
 *   **Detail Soal Harian**: Klik atau *hover* pada kotak tanggal untuk melihat daftar *kata* dan bahasa pemrograman yang digunakan pada hari tersebut.
