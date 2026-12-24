@@ -28,11 +28,12 @@ userform.addEventListener("submit", async (event) => {
 
     submitButton.disabled = true; // Disable the button to prevent multiple submissions
 
-
+    submitButton.textContent = "Memuat data..."; // Change button text to indicate loading
     statusText.textContent = "Memuat data untuk pengguna " + username + "...";
     
     try {
         const completedChallenges = await fetchUserCompletedChallenges(username);
+        submitButton.textContent = "Muat Data"; // Reset button text after loading
         statusText.textContent = "Data berhasil dimuat untuk pengguna " + username + ".";
         console.log("Completed Challenges:", completedChallenges);
 
@@ -44,7 +45,13 @@ userform.addEventListener("submit", async (event) => {
         activeDaysEl.textContent = Object.keys(grouped).length;
         completedKataEl.textContent = completedChallenges.length;
     } catch (error) {
+        submitButton.textContent = "Muat Data"; // Reset button text after loading
         statusText.textContent = error.message;
+
+        athStreakEl.textContent = "-";
+        streakDayEl.textContent = "-";
+        activeDaysEl.textContent = "-";
+        completedKataEl.textContent = "-";
     } finally {
         submitButton.disabled = false; // Re-enable the button
     }
