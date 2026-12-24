@@ -39,7 +39,7 @@ userform.addEventListener("submit", async (event) => {
         // Group challenges by date
         const grouped = groupChallengesByDate(completedChallenges);
         const { currentStreak, longestStreak } = calculateStreaks(grouped);
-        streakDayEl.textContent = longestStreak;
+        streakDayEl.textContent = currentStreak;
         athStreakEl.textContent = longestStreak;
         activeDaysEl.textContent = Object.keys(grouped).length;
         completedKataEl.textContent = completedChallenges.length;
