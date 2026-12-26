@@ -13,6 +13,7 @@ const athStreakEl = document.getElementById("ath-streak-value");
 const activeDaysEl = document.getElementById("day-active-value");
 const completedKataEl = document.getElementById("completed-kata-value");
 const contributionCellsEl = document.getElementById("contribution-cells");
+const yearListEl = document.getElementById("year-list");
 
 let currentGroupedData = {};
 let selectedYear = new Date().getFullYear();
@@ -73,4 +74,15 @@ contributionCellsEl.addEventListener("click", (event) => {
     const dateKey = cell.dataset.date;
     const challengesOnDate = currentGroupedData[dateKey] || [];
     console.log(dateKey, challengesOnDate);
+})
+
+yearListEl.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+
+    if (!button) return; // Exit if the clicked element is not a button
+    selectedYear = Number(button.textContent);
+
+    yearListEl.querySelectorAll("button").forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active"); // Add 'active' class to the clicked button
+    console.log("Selected Year:", selectedYear);
 })
