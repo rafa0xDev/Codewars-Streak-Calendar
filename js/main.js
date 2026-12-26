@@ -12,6 +12,7 @@ const streakDayEl = document.getElementById("streak-day");
 const athStreakEl = document.getElementById("ath-streak-value");
 const activeDaysEl = document.getElementById("day-active-value");
 const completedKataEl = document.getElementById("completed-kata-value");
+const contributionCellsEl = document.getElementById("contribution-cells");
 
 let currentGroupedData = {};
 let selectedYear = new Date().getFullYear();
@@ -66,3 +67,10 @@ userform.addEventListener("submit", async (event) => {
     }
 })
 
+contributionCellsEl.addEventListener("click", (event) => {
+    const cell = event.target.closest("[data-date]");
+    if (!cell) return; // Exit if the clicked element is not a contribution cell
+    const dateKey = cell.dataset.date;
+    const challengesOnDate = currentGroupedData[dateKey] || [];
+    console.log(dateKey, challengesOnDate);
+})
