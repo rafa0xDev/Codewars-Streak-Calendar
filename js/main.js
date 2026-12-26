@@ -13,6 +13,16 @@ const athStreakEl = document.getElementById("ath-streak-value");
 const activeDaysEl = document.getElementById("day-active-value");
 const completedKataEl = document.getElementById("completed-kata-value");
 
+let currentGroupedData = {};
+let selectedYear = new Date().getFullYear();
+
+function resetStats() {
+    athStreakEl.textContent = "-";
+    streakDayEl.textContent = "-";
+    activeDaysEl.textContent = "-";
+    completedKataEl.textContent = "-";
+}
+
 function cleanUsername(username) {
     return username.trim().toLowerCase();
 }
@@ -33,26 +43,25 @@ userform.addEventListener("submit", async (event) => {
     
     try {
         const completedChallenges = await fetchUserCompletedChallenges(username);
-        submitButton.textContent = "Muat Data"; // Reset button text after loading
         statusText.textContent = "Data berhasil dimuat untuk pengguna " + username + ".";
         console.log("Completed Challenges:", completedChallenges);
 
         // Group challenges by date
         const grouped = groupChallengesByDate(completedChallenges);
+        currentGroupedData = grouped; // Store the grouped data for later use
         const { currentStreak, longestStreak } = calculateStreaks(grouped);
+
         streakDayEl.textContent = currentStreak;
         athStreakEl.textContent = longestStreak;
         activeDaysEl.textContent = Object.keys(grouped).length;
         completedKataEl.textContent = completedChallenges.length;
     } catch (error) {
-        submitButton.textContent = "Muat Data"; // Reset button text after loading
+        console.error("Error fetching user data:", error);
         statusText.textContent = error.message;
-
-        athStreakEl.textContent = "-";
-        streakDayEl.textContent = "-";
-        activeDaysEl.textContent = "-";
-        completedKataEl.textContent = "-";
+        resetStats();
+        currentGroupedData = {}; // Clear the grouped data on error
     } finally {
+        submitButton.textContent = "Muat Data"; // Reset button text after loading
         submitButton.disabled = false; // Re-enable the button
     }
 })
