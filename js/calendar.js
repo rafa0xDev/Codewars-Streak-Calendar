@@ -10,13 +10,16 @@ function getLevel(count) {
 
 export function renderCalendar(groupedChallenges, container, monthContainer, year = new Date().getFullYear()) {
     container.innerHTML = ""; // Clear previous content
+    monthContainer.innerHTML = ""
+    let lastMonth = -1;
+    let dayIndex = 0;
     const today = new Date();
     const currentYear = today.getFullYear();
 
     let startDate;
     let endDate;
 
-    if (year === currentYear) {
+    if (year === currentYear ) {
         endDate = new Date(today);
         startDate = new Date(today);
         startDate.setDate(today.getDate() - 364);
@@ -38,6 +41,15 @@ export function renderCalendar(groupedChallenges, container, monthContainer, yea
         span.title = `${dateKey}: ${count} challenges`;
         span.dataset.date = dateKey;
         container.appendChild(span);
+
+        if (cursorDate.getDay() === 0 && cursorDate.getMonth() !== lastMonth) {
+            const label = document.createElement("span");
+            label.textContent = cursorDate.toLocaleDateString("en-US", { month: "short" });
+            label.style.gridColumnStart = dayIndex / 7 + 1;;
+            monthContainer.appendChild(label);
+            lastMonth = cursorDate.getMonth();
+        }
+        dayIndex++;
         cursorDate.setDate(cursorDate.getDate() + 1); // Move to the next day
     }
 }
