@@ -8,15 +8,27 @@ function getLevel(count) {
     return 4;
 }
 
-export function renderCalendar(groupedChallenges, container) {
+export function renderCalendar(groupedChallenges, container, year = new Date().getFullYear()) {
     container.innerHTML = ""; // Clear previous content
     const today = new Date();
-    const startDate = new Date(today);
+    const currentYear = today.getFullYear();
 
-    startDate.setDate(today.getDate() - 364); // Start from 364 days ago
-    startDate.setDate(startDate.getDate() - startDate.getDay()); //  Mundur lagi ke hari Minggu terdekat (jika bukan hari Minggu)
+    let startDate;
+    let endDate;
+
+    if (year === currentYear) {
+        endDate = new Date(today);
+        startDate = new Date(today);
+        startDate.setDate(today.getDate() - 364);
+    } else {
+        startDate = new Date(year, 0, 1);  // 1 Jan
+        endDate = new Date(year, 11, 31);  // 31 Des
+    }
+
+    // Mundur ke hari Minggu terdekat (berlaku untuk dua skenario)
+    startDate.setDate(startDate.getDate() - startDate.getDay());
     const cursorDate = new Date(startDate);
-    while (cursorDate <= today) {
+    while (cursorDate <= endDate) {
         const dateKey = toLocalDateString(cursorDate);
         const count = groupedChallenges[dateKey]?.length || 0; // Ensure every date has a count
         let level = getLevel(count);
