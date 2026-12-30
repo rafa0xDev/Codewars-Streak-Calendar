@@ -15,9 +15,8 @@ export function renderCalendar(groupedChallenges, container) {
 
     startDate.setDate(today.getDate() - 364); // Start from 364 days ago
     startDate.setDate(startDate.getDate() - startDate.getDay()); //  Mundur lagi ke hari Minggu terdekat (jika bukan hari Minggu)
-
+    const cursorDate = new Date(startDate);
     while (cursorDate <= today) {
-        const cursorDate = new Date(startDate);
         const dateKey = toLocalDateString(cursorDate);
         const count = groupedChallenges[dateKey]?.length || 0; // Ensure every date has a count
         let level = getLevel(count);
@@ -27,6 +26,6 @@ export function renderCalendar(groupedChallenges, container) {
         span.title = `${dateKey}: ${count} challenges`;
         span.dataset.date = dateKey;
         container.appendChild(span);
+        cursorDate.setDate(cursorDate.getDate() + 1); // Move to the next day
     }
-    cursorDate.setDate(cursorDate.getDate() + 1); // Move to the next day
 }
