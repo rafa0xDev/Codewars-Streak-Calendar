@@ -18,6 +18,7 @@ const contributionCellsEl = document.getElementById("contribution-cells");
 const yearListEl = document.getElementById("year-list");
 const dateCellEl = document.getElementById("date-cell")
 const completedKataListEl = document.getElementById("cmpltd-kata-cell");
+const monthlabelsEl = document.getElementById("month-labels")
 
 let currentGroupedData = {};
 let selectedYear = new Date().getFullYear();
@@ -62,7 +63,7 @@ userform.addEventListener("submit", async (event) => {
         activeDaysEl.textContent = Object.keys(grouped).length;
         completedKataEl.textContent = completedChallenges.length;
 
-        renderCalendar(currentGroupedData, contributionCellsEl, selectedYear);
+        renderCalendar(currentGroupedData, contributionCellsEl, monthlabelsEl, selectedYear);
     } catch (error) {
         console.error("Error fetching user data:", error);
         statusText.textContent = error.message;
@@ -90,6 +91,6 @@ yearListEl.addEventListener("click", (event) => {
 
     yearListEl.querySelectorAll("button").forEach(btn => btn.classList.remove("active"));
     button.classList.add("active"); // Add 'active' class to the clicked button
-    renderCalendar(currentGroupedData, contributionCellsEl, selectedYear);
+    renderCalendar(currentGroupedData, contributionCellsEl, monthlabelsEl, selectedYear);
     console.log("Selected Year:", selectedYear);
 })

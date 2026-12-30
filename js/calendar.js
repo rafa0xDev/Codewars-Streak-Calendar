@@ -8,7 +8,7 @@ function getLevel(count) {
     return 4;
 }
 
-export function renderCalendar(groupedChallenges, container, year = new Date().getFullYear()) {
+export function renderCalendar(groupedChallenges, container, monthContainer, year = new Date().getFullYear()) {
     container.innerHTML = ""; // Clear previous content
     const today = new Date();
     const currentYear = today.getFullYear();
