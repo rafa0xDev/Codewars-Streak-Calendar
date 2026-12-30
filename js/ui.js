@@ -9,7 +9,11 @@ export function renderDayDetail(dateKey, challenges, dateEl, listEL) {
     }
     challenges.forEach((challenge) => {
         const li = document.createElement("li");
-        li.textContent = challenge.completedLanguages?.[0] || "";
+        const badge = document.createElement("span");
+        badge.className = "badge-lang";
+        badge.textContent = challenge.completedLanguages?.[0] || "";
+        li.textContent = challenge.name + " ";
+        li.appendChild(badge);
         listEL.appendChild(li);
     })
 }
