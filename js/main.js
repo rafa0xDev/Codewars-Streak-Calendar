@@ -1,6 +1,8 @@
 //import the fetchUserCompletedChallenges function from api.js
 import { fetchUserCompletedChallenges } from "./api.js";
 import { groupChallengesByDate, calculateStreaks } from "./data.js";
+import { renderCalendar } from "./calendar.js"
+import { renderDayDetail } from "./ui.js";
 
 // Get references to DOM elements
 const userInput = document.getElementById("username");
@@ -14,6 +16,8 @@ const activeDaysEl = document.getElementById("day-active-value");
 const completedKataEl = document.getElementById("completed-kata-value");
 const contributionCellsEl = document.getElementById("contribution-cells");
 const yearListEl = document.getElementById("year-list");
+const dateCellEl = document.getElementById("date-cell")
+const completedKataListEl = document.getElementById("cmpltd-kata-cell");
 
 let currentGroupedData = {};
 let selectedYear = new Date().getFullYear();
@@ -57,6 +61,8 @@ userform.addEventListener("submit", async (event) => {
         athStreakEl.textContent = longestStreak;
         activeDaysEl.textContent = Object.keys(grouped).length;
         completedKataEl.textContent = completedChallenges.length;
+
+        renderCalendar(currentGroupedData, contributionCellsEl);
     } catch (error) {
         console.error("Error fetching user data:", error);
         statusText.textContent = error.message;
@@ -73,7 +79,7 @@ contributionCellsEl.addEventListener("click", (event) => {
     if (!cell) return; // Exit if the clicked element is not a contribution cell
     const dateKey = cell.dataset.date;
     const challengesOnDate = currentGroupedData[dateKey] || [];
-    console.log(dateKey, challengesOnDate);
+    renderDayDetail(dateKey, challengesOnDate, dateCellEl, completedKataListEl);
 })
 
 yearListEl.addEventListener("click", (event) => {
