@@ -62,7 +62,7 @@ userform.addEventListener("submit", async (event) => {
         activeDaysEl.textContent = Object.keys(grouped).length;
         completedKataEl.textContent = completedChallenges.length;
 
-        renderCalendar(currentGroupedData, contributionCellsEl);
+        renderCalendar(currentGroupedData, contributionCellsEl, selectedYear);
     } catch (error) {
         console.error("Error fetching user data:", error);
         statusText.textContent = error.message;
@@ -90,5 +90,6 @@ yearListEl.addEventListener("click", (event) => {
 
     yearListEl.querySelectorAll("button").forEach(btn => btn.classList.remove("active"));
     button.classList.add("active"); // Add 'active' class to the clicked button
+    renderCalendar(currentGroupedData, contributionCellsEl, selectedYear);
     console.log("Selected Year:", selectedYear);
 })
