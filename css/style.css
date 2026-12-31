@@ -243,6 +243,10 @@ main {
     background: #1a5ea0;
 }
 
+.year-list button.active {
+    background: orange;
+}
+
 .streak-summary{
     color: var(--muted);
     font-size: 0.8rem;
