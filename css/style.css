@@ -102,10 +102,6 @@ main {
     gap: 2rem;
 }
 
-.year-container ul li {
-    list-style: none;
-}
-
 .cmpltd-kata-cell li {
     list-style: none;
 }
@@ -215,36 +211,6 @@ main {
     justify-content: space-between;
     width: 100%; /* Tambahkan ini agar lebarnya mengikuti max-width: 800px */
     gap: 1rem;
-}
-
-.year-list {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 0.5rem;
-}
-
-.year-list li button {
-    background: #2371cb;
-    padding: 0.3rem 0.9rem;
-    width: 100px;
-    border: none;
-    color: var(--paper);
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    border-radius: 4px;
-    text-align: left;
-    transition: background 0.3s;
-}
-
-.year-list li button:hover {
-    background: #1a5ea0;
-}
-
-.year-list button.active {
-    background: orange;
 }
 
 .streak-summary{
@@ -418,4 +384,49 @@ main {
 .contribution-cells span.selected {
     outline: 1.5px solid var(--paper);
     outline-offset: 1px;
+}
+
+/* Dropdown pilih tahun */
+.year-container label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.year-list,
+.year-list::picker(select) {
+    appearance: base-select;
+}
+
+.year-list {
+    width: 110px;
+    padding: 0.4rem 0.7rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--line);
+    border-radius: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.year-list::picker(select) {
+    max-height: 150px;
+    position-try-order: normal;
+    overflow-y: auto;
+    background: var(--ink);
+    border: 2px solid var(--line);
+    border-radius: 4px;
+}
+
+.year-list option {
+    padding: 0.3rem 0.7rem;
+    color: var(--paper);
+}
+
+.year-list option:hover,
+.year-list option:focus {
+    background: var(--c1);
 }

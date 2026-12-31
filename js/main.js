@@ -50,13 +50,10 @@ function renderYearButtons() {
 
     yearListEl.innerHTML = "";
     for (let year = currentYear; year >= firstYear; year--) {
-        const li = document.createElement("li");
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = year;
-        if (year === selectedYear) button.classList.add("active");
-        li.appendChild(button);
-        yearListEl.appendChild(li);
+        const option = document.createElement("option");
+        option.textContent = year;
+        if (year === selectedYear) option.selected = true; 
+        yearListEl.appendChild(option);
     }
 }
 
@@ -113,13 +110,9 @@ contributionCellsEl.addEventListener("click", (event) => {
     renderDayDetail(dateKey, challengesOnDate, dateCellEl, completedKataListEl);
 });
 
-yearListEl.addEventListener("click", (event) => {
-    const button = event.target.closest("button");
-    if (!button) return;
-    selectedYear = Number(button.textContent);
+yearListEl.addEventListener("change", () => {
+    selectedYear = Number(yearListEl.value);
 
-    yearListEl.querySelectorAll("button").forEach((btn) => btn.classList.remove("active"));
-    button.classList.add("active");
     resetDayDetail();
     showCalendar();
 });
