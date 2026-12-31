@@ -9,47 +9,41 @@ function getLevel(count) {
 }
 
 export function renderCalendar(groupedChallenges, container, monthContainer, year = new Date().getFullYear()) {
-    container.innerHTML = ""; // Clear previous content
-    monthContainer.innerHTML = ""
-    let lastMonth = -1;
+    container.innerHTML = "";
+    monthContainer.innerHTML = "";
+
+    // Selalu 1 Januari sampai 31 Desember
+    const cursorDate = new Date(year, 0, 1);
+    const endDate = new Date(year, 11, 31);
+
+    // Jumlah baris kosong di atas 1 Januari (0 = Minggu, 5 = Jumat)
+    const offset = cursorDate.getDay();
     let dayIndex = 0;
-    const today = new Date();
-    const currentYear = today.getFullYear();
 
-    let startDate;
-    let endDate;
-
-    if (year === currentYear ) {
-        endDate = new Date(today);
-        startDate = new Date(today);
-        startDate.setDate(today.getDate() - 364);
-    } else {
-        startDate = new Date(year, 0, 1);  // 1 Jan
-        endDate = new Date(year, 11, 31);  // 31 Des
-    }
-
-    // Mundur ke hari Minggu terdekat (berlaku untuk dua skenario)
-    startDate.setDate(startDate.getDate() - startDate.getDay());
-    const cursorDate = new Date(startDate);
     while (cursorDate <= endDate) {
         const dateKey = toLocalDateString(cursorDate);
-        const count = groupedChallenges[dateKey]?.length || 0; // Ensure every date has a count
-        let level = getLevel(count);
+        const count = groupedChallenges[dateKey]?.length || 0;
 
         const span = document.createElement("span");
-        span.classList.add(`lvl-${level}`);
-        span.title = `${dateKey}: ${count} challenges`;
+        span.classList.add(`lvl-${getLevel(count)}`);
+        span.title = `${dateKey}: ${count} kata`;
         span.dataset.date = dateKey;
+
+        // Cukup kotak pertama yang digeser, sisanya otomatis mengikuti
+        if (dayIndex === 0) {
+            span.style.gridRowStart = offset + 1;
+        }
         container.appendChild(span);
 
-        if (cursorDate.getDay() === 0 && cursorDate.getMonth() !== lastMonth) {
+        // Label ditaruh di kolom tempat tanggal 1 berada
+        if (cursorDate.getDate() === 1) {
             const label = document.createElement("span");
             label.textContent = cursorDate.toLocaleDateString("en-US", { month: "short" });
-            label.style.gridColumnStart = dayIndex / 7 + 1;;
+            label.style.gridColumnStart = Math.floor((dayIndex + offset) / 7) + 1;
             monthContainer.appendChild(label);
-            lastMonth = cursorDate.getMonth();
         }
+
         dayIndex++;
-        cursorDate.setDate(cursorDate.getDate() + 1); // Move to the next day
+        cursorDate.setDate(cursorDate.getDate() + 1);
     }
 }
